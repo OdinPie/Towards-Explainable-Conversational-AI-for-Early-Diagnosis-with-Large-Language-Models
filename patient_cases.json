@@ -1,0 +1,1302 @@
+[
+  {
+    "disease": "Malaria",
+    "symptoms": [
+      "fever",
+      "cough",
+      "body aches",
+      "chills",
+      "not feeling hungry",
+      "skin turning yellow"
+    ],
+    "labTest": {
+      "testName": "Thick-film Microscopy (parasites per 100 HPF)",
+      "value": 6
+    }
+  },
+  {
+    "disease": "Malaria",
+    "symptoms": [
+      "queasy",
+      "fever",
+      "yellow eyes",
+      "cough",
+      "feeling cold",
+      "no appetite"
+    ],
+    "labTest": {
+      "testName": "Thick-film Microscopy (parasites per 100 HPF)",
+      "value": 4
+    }
+  },
+  {
+    "disease": "Malaria",
+    "symptoms": [
+      "head is throbbing",
+      "coughing a lot",
+      "feeling like vomiting",
+      "anorexia",
+      "skin turning yellow",
+      "fever"
+    ],
+    "labTest": {
+      "testName": "Thick-film Microscopy (parasites per 100 HPF)",
+      "value": 4
+    }
+  },
+  {
+    "disease": "Malaria",
+    "symptoms": [
+      "fever",
+      "feeling sick",
+      "cold and shivering",
+      "headache",
+      "muscle pain",
+      "cough",
+      "skin turning yellow"
+    ],
+    "labTest": {
+      "testName": "Thick-film Microscopy (parasites per 100 HPF)",
+      "value": 2
+    }
+  },
+  {
+    "disease": "Malaria",
+    "symptoms": [
+      "chills",
+      "fever",
+      "headache",
+      "queasy",
+      "muscle pain",
+      "skin turning yellow",
+      "coughing a lot"
+    ],
+    "labTest": {
+      "testName": "Thick-film Microscopy (parasites per 100 HPF)",
+      "value": 7
+    }
+  },
+  {
+    "disease": "Malaria",
+    "symptoms": [
+      "chills",
+      "headache",
+      "fever",
+      "not feeling hungry",
+      "muscle pain",
+      "nausea",
+      "skin turning yellow"
+    ],
+    "labTest": {
+      "testName": "Thick-film Microscopy (parasites per 100 HPF)",
+      "value": 5
+    }
+  },
+  {
+    "disease": "Tuberculosis (TB)",
+    "symptoms": [
+      "cough",
+      "fatigue",
+      "chest pain",
+      "hemoptysis",
+      "malaise",
+      "unintentional weight loss"
+    ],
+    "labTest": {
+      "testName": "TB PCR Ct value",
+      "value": 35
+    }
+  },
+  {
+    "disease": "Tuberculosis (TB)",
+    "symptoms": [
+      "coughing up blood",
+      "losing weight",
+      "malaise",
+      "chest pain",
+      "tiredness",
+      "night sweats",
+      "dry cough"
+    ],
+    "labTest": {
+      "testName": "TB PCR Ct value",
+      "value": 30
+    }
+  },
+  {
+    "disease": "Tuberculosis (TB)",
+    "symptoms": [
+      "night sweats",
+      "fatigue",
+      "chest pain",
+      "malaise",
+      "cough",
+      "unintentional weight loss"
+    ],
+    "labTest": {
+      "testName": "TB PCR Ct value",
+      "value": 25
+    }
+  },
+  {
+    "disease": "Tuberculosis (TB)",
+    "symptoms": [
+      "fatigue",
+      "malaise",
+      "night sweats",
+      "chest pain",
+      "coughing up blood",
+      "weight loss",
+      "cough"
+    ],
+    "labTest": {
+      "testName": "TB PCR Ct value",
+      "value": 32
+    }
+  },
+  {
+    "disease": "Tuberculosis (TB)",
+    "symptoms": [
+      "malaise",
+      "hemoptysis",
+      "unintentional weight loss",
+      "exhaustion",
+      "persistent cough",
+      "night sweats"
+    ],
+    "labTest": {
+      "testName": "TB PCR Ct value",
+      "value": 28
+    }
+  },
+  {
+    "disease": "Tuberculosis (TB)",
+    "symptoms": [
+      "fatigue",
+      "unintentional weight loss",
+      "general discomfort",
+      "night sweats",
+      "dry cough",
+      "pain in chest"
+    ],
+    "labTest": {
+      "testName": "TB PCR Ct value",
+      "value": 37
+    }
+  },
+  {
+    "disease": "Dengue Fever",
+    "symptoms": [
+      "skin rash",
+      "joint pain",
+      "light bleeding",
+      "pain behind the eyes",
+      "muscle pain",
+      "severe headache"
+    ],
+    "labTest": {
+      "testName": "Platelet count (per \u00b5L)",
+      "value": 91484
+    }
+  },
+  {
+    "disease": "Dengue Fever",
+    "symptoms": [
+      "pain behind my eyes",
+      "severe headache",
+      "skin rash",
+      "muscle aches",
+      "fever",
+      "light bleeding",
+      "joint pain"
+    ],
+    "labTest": {
+      "testName": "Platelet count (per \u00b5L)",
+      "value": 35033
+    }
+  },
+  {
+    "disease": "Dengue Fever",
+    "symptoms": [
+      "small amounts of bleeding",
+      "rash",
+      "muscle pain",
+      "feeling hot",
+      "severe headache",
+      "pain behind the eyes"
+    ],
+    "labTest": {
+      "testName": "Platelet count (per \u00b5L)",
+      "value": 93104
+    }
+  },
+  {
+    "disease": "Dengue Fever",
+    "symptoms": [
+      "aching joints",
+      "pain behind the eyes",
+      "mild bleeding",
+      "fever",
+      "rashes",
+      "muscle pain",
+      "severe headache"
+    ],
+    "labTest": {
+      "testName": "Platelet count (per \u00b5L)",
+      "value": 115741
+    }
+  },
+  {
+    "disease": "Dengue Fever",
+    "symptoms": [
+      "high fever",
+      "retro-orbital pain",
+      "muscle pain",
+      "head pain",
+      "aching joints",
+      "small amounts of bleeding",
+      "rash"
+    ],
+    "labTest": {
+      "testName": "Platelet count (per \u00b5L)",
+      "value": 80612
+    }
+  },
+  {
+    "disease": "Dengue Fever",
+    "symptoms": [
+      "aching joints",
+      "fever",
+      "retro-orbital pain",
+      "severe headache",
+      "rash",
+      "muscle pain"
+    ],
+    "labTest": {
+      "testName": "Platelet count (per \u00b5L)",
+      "value": 114943
+    }
+  },
+  {
+    "disease": "HepatitisB",
+    "symptoms": [
+      "pain all over",
+      "skin turning yellow",
+      "tiredness",
+      "stomach pain",
+      "vomiting",
+      "diarrhea"
+    ],
+    "labTest": {
+      "testName": "HBV DNA (IU/mL)",
+      "value": 3500
+    }
+  },
+  {
+    "disease": "HepatitisB",
+    "symptoms": [
+      "belly pain",
+      "yellowing of eyes",
+      "vomiting",
+      "fatigue",
+      "body aches",
+      "diarrhea"
+    ],
+    "labTest": {
+      "testName": "HBV DNA (IU/mL)",
+      "value": 5000
+    }
+  },
+  {
+    "disease": "HepatitisB",
+    "symptoms": [
+      "fatigue",
+      "body aches",
+      "vomiting",
+      "skin turning yellow",
+      "diarrhea",
+      "stomach pain"
+    ],
+    "labTest": {
+      "testName": "HBV DNA (IU/mL)",
+      "value": 8000
+    }
+  },
+  {
+    "disease": "HepatitisB",
+    "symptoms": [
+      "vomiting",
+      "aches all over",
+      "skin turning yellow",
+      "belly pain",
+      "diarrhea",
+      "exhaustion"
+    ],
+    "labTest": {
+      "testName": "HBV DNA (IU/mL)",
+      "value": 10000
+    }
+  },
+  {
+    "disease": "HepatitisB",
+    "symptoms": [
+      "dark urine",
+      "skin turning yellow",
+      "diarrhea",
+      "body aches",
+      "fatigue",
+      "stomach pain",
+      "throwing up"
+    ],
+    "labTest": {
+      "testName": "HBV DNA (IU/mL)",
+      "value": 6500
+    }
+  },
+  {
+    "disease": "HepatitisB",
+    "symptoms": [
+      "dark urine",
+      "yellowing of eyes",
+      "feeling tired",
+      "body aches",
+      "vomiting",
+      "stomach pain",
+      "diarrhea"
+    ],
+    "labTest": {
+      "testName": "HBV DNA (IU/mL)",
+      "value": 4500
+    }
+  },
+  {
+    "disease": "Asthma",
+    "symptoms": [
+      "cough",
+      "wheezing",
+      "gets winded easily",
+      "short of breath",
+      "night cough",
+      "chest tightness"
+    ],
+    "labTest": {
+      "testName": "FEV1/FVC ratio",
+      "value": 0.65
+    }
+  },
+  {
+    "disease": "Asthma",
+    "symptoms": [
+      "coughing a lot",
+      "night-time cough",
+      "trouble sleeping",
+      "tight feeling in chest",
+      "wheezing",
+      "exercise intolerance",
+      "shortness of breath"
+    ],
+    "labTest": {
+      "testName": "FEV1/FVC ratio",
+      "value": 0.63
+    }
+  },
+  {
+    "disease": "Asthma",
+    "symptoms": [
+      "wheezing",
+      "exercise intolerance",
+      "tight feeling in chest",
+      "shortness of breath",
+      "dry cough",
+      "night-time cough"
+    ],
+    "labTest": {
+      "testName": "FEV1/FVC ratio",
+      "value": 0.68
+    }
+  },
+  {
+    "disease": "Asthma",
+    "symptoms": [
+      "exercise intolerance",
+      "difficulty sleeping",
+      "wheezing",
+      "night cough",
+      "persistent cough",
+      "short of breath"
+    ],
+    "labTest": {
+      "testName": "FEV1/FVC ratio",
+      "value": 0.61
+    }
+  },
+  {
+    "disease": "Asthma",
+    "symptoms": [
+      "cough",
+      "sleep disturbances",
+      "coughing at night",
+      "tight feeling in chest",
+      "wheezing",
+      "hard to exercise"
+    ],
+    "labTest": {
+      "testName": "FEV1/FVC ratio",
+      "value": 0.64
+    }
+  },
+  {
+    "disease": "Asthma",
+    "symptoms": [
+      "chest tightness",
+      "cough",
+      "wheezing",
+      "sleep disturbances",
+      "shortness of breath",
+      "night cough",
+      "can\u2019t tolerate exercise"
+    ],
+    "labTest": {
+      "testName": "FEV1/FVC ratio",
+      "value": 0.7
+    }
+  },
+  {
+    "disease": "Gastroesophageal Reflux Disease (GERD)",
+    "symptoms": [
+      "heartburn",
+      "regurgitation",
+      "burping a lot",
+      "chest pain",
+      "difficulty swallowing",
+      "burning pain"
+    ],
+    "labTest": {
+      "testName": "Esophageal pH monitoring (% time pH<4)",
+      "value": 7.7
+    }
+  },
+  {
+    "disease": "Gastroesophageal Reflux Disease (GERD)",
+    "symptoms": [
+      "burning in chest",
+      "food coming back up",
+      "chest pain",
+      "nausea",
+      "belching",
+      "burning feeling",
+      "difficulty swallowing"
+    ],
+    "labTest": {
+      "testName": "Esophageal pH monitoring (% time pH<4)",
+      "value": 8.4
+    }
+  },
+  {
+    "disease": "Gastroesophageal Reflux Disease (GERD)",
+    "symptoms": [
+      "belching",
+      "sick to my stomach",
+      "dysphagia",
+      "chest pain",
+      "heartburn",
+      "burning sensation",
+      "food coming back up"
+    ],
+    "labTest": {
+      "testName": "Esophageal pH monitoring (% time pH<4)",
+      "value": 7.7
+    }
+  },
+  {
+    "disease": "Gastroesophageal Reflux Disease (GERD)",
+    "symptoms": [
+      "difficulty swallowing",
+      "burping a lot",
+      "feeling like vomiting",
+      "burning in chest",
+      "burning sensation",
+      "food coming back up"
+    ],
+    "labTest": {
+      "testName": "Esophageal pH monitoring (% time pH<4)",
+      "value": 5.6
+    }
+  },
+  {
+    "disease": "Gastroesophageal Reflux Disease (GERD)",
+    "symptoms": [
+      "difficulty swallowing",
+      "chest pain",
+      "nausea",
+      "acid coming up",
+      "burning in chest",
+      "burning feeling"
+    ],
+    "labTest": {
+      "testName": "Esophageal pH monitoring (% time pH<4)",
+      "value": 7
+    }
+  },
+  {
+    "disease": "Gastroesophageal Reflux Disease (GERD)",
+    "symptoms": [
+      "difficulty swallowing",
+      "heartburn",
+      "regurgitation",
+      "chest discomfort",
+      "burping",
+      "burning sensation"
+    ],
+    "labTest": {
+      "testName": "Esophageal pH monitoring (% time pH<4)",
+      "value": 5.6
+    }
+  },
+  {
+    "disease": "Irritable Bowel Syndrome (IBS)",
+    "symptoms": [
+      "diarrhea",
+      "gas",
+      "swollen belly",
+      "constipation",
+      "bloated stomach",
+      "stomach pain"
+    ],
+    "labTest": {
+      "testName": "Rome IV criteria duration (months)",
+      "value": 6
+    }
+  },
+  {
+    "disease": "Irritable Bowel Syndrome (IBS)",
+    "symptoms": [
+      "bloating",
+      "constipation",
+      "diarrhea",
+      "mucus in stool",
+      "gassy",
+      "distention",
+      "belly pain"
+    ],
+    "labTest": {
+      "testName": "Rome IV criteria duration (months)",
+      "value": 6.5
+    }
+  },
+  {
+    "disease": "Irritable Bowel Syndrome (IBS)",
+    "symptoms": [
+      "stomach pain",
+      "diarrhea",
+      "distention",
+      "mucus in stool",
+      "gas",
+      "constipation"
+    ],
+    "labTest": {
+      "testName": "Rome IV criteria duration (months)",
+      "value": 8
+    }
+  },
+  {
+    "disease": "Irritable Bowel Syndrome (IBS)",
+    "symptoms": [
+      "constipation",
+      "belly pain",
+      "belly bloating",
+      "mucus in stool",
+      "distention",
+      "gassy"
+    ],
+    "labTest": {
+      "testName": "Rome IV criteria duration (months)",
+      "value": 7
+    }
+  },
+  {
+    "disease": "Irritable Bowel Syndrome (IBS)",
+    "symptoms": [
+      "swollen belly",
+      "gas",
+      "mucus in stool",
+      "belly pain",
+      "constipation",
+      "bloating",
+      "diarrhea"
+    ],
+    "labTest": {
+      "testName": "Rome IV criteria duration (months)",
+      "value": 9
+    }
+  },
+  {
+    "disease": "Irritable Bowel Syndrome (IBS)",
+    "symptoms": [
+      "constipation",
+      "stomach pain",
+      "gas",
+      "bloating",
+      "diarrhea",
+      "mucus in stool"
+    ],
+    "labTest": {
+      "testName": "Rome IV criteria duration (months)",
+      "value": 7.5
+    }
+  },
+  {
+    "disease": "Anemia",
+    "symptoms": [
+      "breathlessness",
+      "dizziness",
+      "pale skin",
+      "reduced work capacity",
+      "cold hands and feet",
+      "fatigue",
+      "headaches"
+    ],
+    "labTest": {
+      "testName": "Hemoglobin (g/dL)",
+      "value": 8.5
+    }
+  },
+  {
+    "disease": "Anemia",
+    "symptoms": [
+      "feeling tired",
+      "cold hands and feet",
+      "pallor",
+      "dyspnea",
+      "headaches",
+      "reduced work capacity",
+      "feeling dizzy"
+    ],
+    "labTest": {
+      "testName": "Hemoglobin (g/dL)",
+      "value": 9
+    }
+  },
+  {
+    "disease": "Anemia",
+    "symptoms": [
+      "headaches",
+      "fatigue",
+      "feeling dizzy",
+      "cold hands and feet",
+      "pale skin",
+      "reduced work capacity",
+      "dyspnea"
+    ],
+    "labTest": {
+      "testName": "Hemoglobin (g/dL)",
+      "value": 9.3
+    }
+  },
+  {
+    "disease": "Anemia",
+    "symptoms": [
+      "reduced work capacity",
+      "difficulty breathing",
+      "fatigue",
+      "pallor",
+      "lightheaded",
+      "headaches"
+    ],
+    "labTest": {
+      "testName": "Hemoglobin (g/dL)",
+      "value": 9.6
+    }
+  },
+  {
+    "disease": "Anemia",
+    "symptoms": [
+      "lightheaded",
+      "dyspnea",
+      "fatigue",
+      "pallor",
+      "reduced work capacity",
+      "cold hands and feet"
+    ],
+    "labTest": {
+      "testName": "Hemoglobin (g/dL)",
+      "value": 9.9
+    }
+  },
+  {
+    "disease": "Anemia",
+    "symptoms": [
+      "dyspnea",
+      "cold hands and feet",
+      "lightheaded",
+      "reduced work capacity",
+      "fatigue",
+      "paleness"
+    ],
+    "labTest": {
+      "testName": "Hemoglobin (g/dL)",
+      "value": 8.9
+    }
+  },
+
+  {
+    "disease": "Depression",
+    "symptoms": [
+      "poor concentration",
+      "feeling sad",
+      "fatigue",
+      "feelings of worthlessness",
+      "loss of interest",
+      "weight changes"
+    ],
+    "labTest": {
+      "testName": "PHQ-9 score",
+      "value": 18
+    }
+  },
+  {
+    "disease": "Depression",
+    "symptoms": [
+      "feelings of worthlessness",
+      "thoughts of self-harm",
+      "feeling sad",
+      "sleep disturbance",
+      "fatigue",
+      "changed weight",
+      "loss of interest"
+    ],
+    "labTest": {
+      "testName": "PHQ-9 score",
+      "value": 14
+    }
+  },
+  {
+    "disease": "Depression",
+    "symptoms": [
+      "sleep disturbance",
+      "loss of interest",
+      "weight changes",
+      "feeling worthless",
+      "poor concentration",
+      "suicidal thoughts",
+      "fatigue"
+    ],
+    "labTest": {
+      "testName": "PHQ-9 score",
+      "value": 16
+    }
+  },
+  {
+    "disease": "Depression",
+    "symptoms": [
+      "fatigue",
+      "sleep disturbance",
+      "loss of interest",
+      "weight changes",
+      "trouble concentrating",
+      "feelings of worthlessness"
+    ],
+    "labTest": {
+      "testName": "PHQ-9 score",
+      "value": 20
+    }
+  },
+  {
+    "disease": "Depression",
+    "symptoms": [
+      "suicidal thoughts",
+      "can\u2019t focus",
+      "feeling worthless",
+      "loss of interest",
+      "low mood",
+      "feeling tired"
+    ],
+    "labTest": {
+      "testName": "PHQ-9 score",
+      "value": 15
+    }
+  },
+  {
+    "disease": "Depression",
+    "symptoms": [
+      "not enjoying usual activities",
+      "poor concentration",
+      "thoughts of self-harm",
+      "trouble sleeping",
+      "feeling worthless",
+      "feeling sad",
+      "fatigue"
+    ],
+    "labTest": {
+      "testName": "PHQ-9 score",
+      "value": 10
+    }
+  },
+  {
+    "disease": "Anxiety Disorders",
+    "symptoms": [
+      "trouble concentrating",
+      "tight muscles",
+      "excessive worry",
+      "irritability",
+      "restlessness",
+      "sleep disturbance"
+    ],
+    "labTest": {
+      "testName": "GAD-7 score",
+      "value": 14
+    }
+  },
+  {
+    "disease": "Anxiety Disorders",
+    "symptoms": [
+      "trouble concentrating",
+      "restlessness",
+      "trouble sleeping",
+      "constant worrying",
+      "irritable",
+      "tight muscles",
+      "feeling tired"
+    ],
+    "labTest": {
+      "testName": "GAD-7 score",
+      "value": 10
+    }
+  },
+  {
+    "disease": "Anxiety Disorders",
+    "symptoms": [
+      "excessive worry",
+      "muscles feel tight",
+      "can\u2019t sit still",
+      "irritable",
+      "trouble sleeping",
+      "difficulty concentrating",
+      "fatigue"
+    ],
+    "labTest": {
+      "testName": "GAD-7 score",
+      "value": 13
+    }
+  },
+  {
+    "disease": "Anxiety Disorders",
+    "symptoms": [
+      "tight muscles",
+      "trouble sleeping",
+      "irritable",
+      "difficulty concentrating",
+      "fatigue",
+      "restlessness",
+      "constant worrying"
+    ],
+    "labTest": {
+      "testName": "GAD-7 score",
+      "value": 15
+    }
+  },
+  {
+    "disease": "Anxiety Disorders",
+    "symptoms": [
+      "feeling tired",
+      "restlessness",
+      "irritability",
+      "can\u2019t focus",
+      "muscles feel tight",
+      "worrying too much",
+      "sleep disturbance"
+    ],
+    "labTest": {
+      "testName": "GAD-7 score",
+      "value": 15
+    }
+  },
+  {
+    "disease": "Anxiety Disorders",
+    "symptoms": [
+      "sleep disturbance",
+      "fatigue",
+      "can\u2019t sit still",
+      "irritable",
+      "muscles feel tight",
+      "can\u2019t focus"
+    ],
+    "labTest": {
+      "testName": "GAD-7 score",
+      "value": 9
+    }
+  },
+  {
+    "disease": "Viral Fever",
+    "symptoms": [
+      "dry cough",
+      "fatigue",
+      "runny nose",
+      "body aches",
+      "sore throat",
+      "fever"
+    ],
+    "labTest": {
+      "testName": "Body temperature (\u00b0C)",
+      "value": 38.5
+    }
+  },
+  {
+    "disease": "Viral Fever",
+    "symptoms": [
+      "sore throat",
+      "aching head",
+      "runny nose",
+      "muscle pain",
+      "hot and sweating",
+      "tiredness",
+      "cough"
+    ],
+    "labTest": {
+      "testName": "Body temperature (\u00b0C)",
+      "value": 38.5
+    }
+  },
+  {
+    "disease": "Viral Fever",
+    "symptoms": [
+      "exhaustion",
+      "aching head",
+      "runny nose",
+      "muscle pain",
+      "high fever",
+      "coughing up phlegm"
+    ],
+    "labTest": {
+      "testName": "Body temperature (\u00b0C)",
+      "value": 38.5
+    }
+  },
+  {
+    "disease": "Viral Fever",
+    "symptoms": [
+      "fatigue",
+      "runny nose",
+      "head is throbbing",
+      "persistent cough",
+      "muscle pain",
+      "hot and sweating",
+      "sore throat"
+    ],
+    "labTest": {
+      "testName": "Body temperature (\u00b0C)",
+      "value": 38.5
+    }
+  },
+  {
+    "disease": "Viral Fever",
+    "symptoms": [
+      "runny nose",
+      "sore throat",
+      "feeling tired",
+      "cough",
+      "aching head",
+      "feeling hot"
+    ],
+    "labTest": {
+      "testName": "Body temperature (\u00b0C)",
+      "value": 37.8
+    }
+  },
+  {
+    "disease": "Viral Fever",
+    "symptoms": [
+      "runny nose",
+      "head pain",
+      "aches all over",
+      "fever",
+      "fatigue",
+      "coughing a lot"
+    ],
+    "labTest": {
+      "testName": "Body temperature (\u00b0C)",
+      "value": 38.5
+    }
+  },
+  {
+    "disease": "Migraine",
+    "symptoms": [
+      "nausea",
+      "head is throbbing",
+      "vomiting",
+      "sensitivity to light",
+      "neck stiffness",
+      "visual disturbances",
+      "sensitivity to noise"
+    ],
+    "labTest": {
+      "testName": "Headache frequency (days/month)",
+      "value": 6
+    }
+  },
+  {
+    "disease": "Migraine",
+    "symptoms": [
+      "throwing up",
+      "sensitivity to light",
+      "neck stiffness",
+      "head pain for long hours",
+      "feeling like vomiting",
+      "head pain",
+      "sensitivity to noise"
+    ],
+    "labTest": {
+      "testName": "Headache frequency (days/month)",
+      "value": 6
+    }
+  },
+  {
+    "disease": "Migraine",
+    "symptoms": [
+      "head pain for long hours",
+      "sensitivity to noise",
+      "head is throbbing",
+      "vomiting",
+      "neck stiffness",
+      "sensitivity to light"
+    ],
+    "labTest": {
+      "testName": "Headache frequency (days/month)",
+      "value": 6
+    }
+  },
+  {
+    "disease": "Migraine",
+    "symptoms": [
+      "neck stiffness",
+      "throbbing headache",
+      "sick to my stomach",
+      "sound sensitivity",
+      "seeing flashing lights",
+      "vomiting"
+    ],
+    "labTest": {
+      "testName": "Headache frequency (days/month)",
+      "value": 6
+    }
+  },
+  {
+    "disease": "Migraine",
+    "symptoms": [
+      "feeling like vomiting",
+      "sensitivity to light",
+      "throbbing headache",
+      "headache at the right side",
+      "visual disturbances",
+      "vomiting"
+    ],
+    "labTest": {
+      "testName": "Headache frequency (days/month)",
+      "value": 6
+    }
+  },
+  {
+    "disease": "Migraine",
+    "symptoms": [
+      "feeling sick",
+      "sound sensitivity",
+      "head pain for long hours",
+      "head is throbbing",
+      "sensitivity to light",
+      "neck stiffness",
+      "throwing up"
+    ],
+    "labTest": {
+      "testName": "Headache frequency (days/month)",
+      "value": 6
+    }
+  },
+  
+  {
+    "disease": "Acute Diarrheal Illness",
+    "symptoms": [
+      "blood in stool",
+      "mucus in stool",
+      "vomiting",
+      "very thirsty",
+      "loose motions",
+      "fever",
+      "abdominal cramps"
+    ],
+    "labTest": {
+      "testName": "Dehydration (% body-weight loss)",
+      "value": 6.5
+    }
+  },
+  {
+    "disease": "Acute Diarrheal Illness",
+    "symptoms": [
+      "blood when I go to the bathroom",
+      "stomach cramps",
+      "fever",
+      "dehydrated",
+      "mucus in stool",
+      "vomiting",
+      "loose motions"
+    ],
+    "labTest": {
+      "testName": "Dehydration (% body-weight loss)",
+      "value": 7.5
+    }
+  },
+  {
+    "disease": "Acute Diarrheal Illness",
+    "symptoms": [
+      "bloody stools",
+      "vomiting",
+      "hot and sweating",
+      "dry mouth",
+      "abdominal cramps",
+      "loose motions",
+      "mucus in stool"
+    ],
+    "labTest": {
+      "testName": "Dehydration (% body-weight loss)",
+      "value": 6.5
+    }
+  },
+  {
+    "disease": "Acute Diarrheal Illness",
+    "symptoms": [
+      "loose stools",
+      "blood when I go to the bathroom",
+      "dry mouth",
+      "stomach cramps",
+      "mucus in stool",
+      "fever",
+      "throwing up"
+    ],
+    "labTest": {
+      "testName": "Dehydration (% body-weight loss)",
+      "value": 7.5
+    }
+  },
+  {
+    "disease": "Acute Diarrheal Illness",
+    "symptoms": [
+      "watery stools",
+      "cramping in stomach",
+      "high fever",
+      "bloody stools",
+      "vomiting",
+      "mucus in stool",
+      "dehydration"
+    ],
+    "labTest": {
+      "testName": "Dehydration (% body-weight loss)",
+      "value": 5.5
+    }
+  },
+  {
+    "disease": "Acute Diarrheal Illness",
+    "symptoms": [
+      "fever",
+      "watery stools",
+      "bloody stools",
+      "mucus in stool",
+      "vomiting",
+      "dehydration"
+    ],
+    "labTest": {
+      "testName": "Dehydration (% body-weight loss)",
+      "value": 8
+    }
+  },
+  {
+    "disease": "COVID",
+    "symptoms": [
+      "body aches",
+      "fever",
+      "loss of taste/smell",
+      "shortness of breath",
+      "cough",
+      "fatigue"
+    ],
+    "labTest": {
+      "testName": "RT-PCR Ct value",
+      "value": 29
+    }
+  },
+  {
+    "disease": "COVID",
+    "symptoms": [
+      "cough",
+      "fever",
+      "difficulty breathing",
+      "exhaustion",
+      "sore throat",
+      "lost sense of taste and smell",
+      "body aches"
+    ],
+    "labTest": {
+      "testName": "RT-PCR Ct value",
+      "value": 30
+    }
+  },
+  {
+    "disease": "COVID",
+    "symptoms": [
+      "loss of taste/smell",
+      "sore throat",
+      "fever",
+      "coughing up phlegm",
+      "body aches",
+      "exhaustion"
+    ],
+    "labTest": {
+      "testName": "RT-PCR Ct value",
+      "value": 17
+    }
+  },
+  {
+    "disease": "COVID",
+    "symptoms": [
+      "fever",
+      "lost sense of taste and smell",
+      "tiredness",
+      "persistent cough",
+      "shortness of breath",
+      "sore throat"
+    ],
+    "labTest": {
+      "testName": "RT-PCR Ct value",
+      "value": 29
+    }
+  },
+  {
+    "disease": "COVID",
+    "symptoms": [
+      "short of breath",
+      "can\u2019t taste or smell anything",
+      "tiredness",
+      "body aches",
+      "sore throat",
+      "feeling hot",
+      "cough"
+    ],
+    "labTest": {
+      "testName": "RT-PCR Ct value",
+      "value": 21
+    }
+  },
+  {
+    "disease": "COVID",
+    "symptoms": [
+      "shortness of breath",
+      "sore throat",
+      "high fever",
+      "cough",
+      "can\u2019t taste or smell anything",
+      "body aches"
+    ],
+    "labTest": {
+      "testName": "RT-PCR Ct value",
+      "value": 32
+    }
+  }
+]

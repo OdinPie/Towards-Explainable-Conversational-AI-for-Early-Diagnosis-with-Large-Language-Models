@@ -15,9 +15,7 @@ except Exception:
 SPREADSHEET_PATH = "physician_survey_responses.xlsx"
 df = pd.read_excel(SPREADSHEET_PATH)
 
-# ============================================================
-# FIGURE 1: SPECIALTY DISTRIBUTION (PIE CHART)
-# ============================================================
+# Specialty distribution
 specialty = df.iloc[:, 0].astype(str).str.strip().replace("nan", np.nan)
 n_specialty = specialty.notna().sum()
 spec_counts = specialty.value_counts().sort_values(ascending=False)
@@ -41,9 +39,7 @@ plt.savefig("physician_specialty_pie.png", dpi=300, bbox_inches="tight")
 plt.savefig("physician_specialty_pie.svg", bbox_inches="tight")
 plt.close(fig1)
 
-# ============================================================
-# FIGURE 2: CLINICAL EXPERIENCE DISTRIBUTION (PIE CHART)
-# ============================================================
+# Clinical experience
 experience = df.iloc[:, 1].astype(str).str.strip()
 n_experience = len(experience)
 exp_counts = experience.value_counts().sort_values(ascending=False)
@@ -70,14 +66,12 @@ plt.close(fig2)
 print(f"Figures saved. Specialty n={n_specialty}, Experience n={n_experience}")
 
 
-# ============================================================
-# FIGURE 3: Likert Diverging Stacked Bar Chart
-# ============================================================
+# Physician ratings
 
-LIKERT_COL_START = 2   # first Likert question column (0-indexed) -> "Q1"
-LIKERT_COL_COUNT = 18  # number of Likert items (Q1..Q18)
+LIKERT_COL_START = 2
+LIKERT_COL_COUNT = 18
  
-# ---------- 1. LOAD DATA & RENAME LIKERT COLUMNS BY POSITION ----------
+# Prepare Likert data
 df = pd.read_excel(SPREADSHEET_PATH)
  
 likert_items = [f"Q{i}" for i in range(1, LIKERT_COL_COUNT + 1)]
@@ -88,7 +82,6 @@ print("=== Mapped columns ===")
 for orig, short in rename_map.items():
     print(f"{short}: {orig.splitlines()[0][:70]}...")
  
-# ---------- 2. PARSE "N — label" STRINGS INTO NUMBERS ----------
 def to_score(val):
     if pd.isna(val):
         return np.nan
@@ -104,19 +97,19 @@ item_titles = {
     "Q3": "Multi-turn conversation coherence",
     "Q4": "Progressive, meaningful questioning",
     "Q5": "Usefulness of symptom display",
-    "Q6": "Usefulness of top-3 disease + confidence display",
-    "Q7": "Logic/justification of explanations",
+    "Q6": "Usefulness of top-3 condition + confidence display",
+    "Q7": "Logic and clarity of explanations",
     "Q8": "Symptom registration & retention accuracy",
-    "Q9": "Plausibility of top disease predictions",
+    "Q9": "Plausibility of top condition assessments",
     "Q10": "Appropriateness of recommended tests",
-    "Q11": "Incorporation of test results into diagnosis",
-    "Q12": "Reasonableness of final diagnosis",
-    "Q13": "Appropriateness of management recommendations",
+    "Q11": "Incorporation of test results into final assessment",
+    "Q12": "Reasonableness of final assessment",
+    "Q13": "Appropriateness of health guidance",
     "Q14": "Avoidance of unsafe/misleading recommendations",
-    "Q15": "Trustworthiness as a CDS assistant",
-    "Q16": "Alignment with clinical guidelines",
+    "Q15": "Trustworthiness as a health-support assistant",
+    "Q16": "Alignment with established medical guidelines",
     "Q17": "Overall system rating",
-    "Q18": "Differential diagnosis narrowing across turns",
+    "Q18": "Progressive narrowing of likely conditions"
 }
  
 domains = {
@@ -127,7 +120,7 @@ domains = {
     "Overall Assessment": ["Q17", "Q18"],
 }
  
-# ---------- 3. DIVERGING STACKED BAR (LIKERT) CHART ----------
+# Likert chart
 likert_colors = {1: "#b2182b", 2: "#ef8a62", 3: "#d9d9d9", 4: "#67a9cf", 5: "#2166ac"}
 likert_labels = {1: "1 - Lowest", 2: "2", 3: "3 - Neutral", 4: "4", 5: "5 - Highest"}
  
@@ -174,11 +167,9 @@ plt.savefig("physician_likert_chart.png", dpi=300, bbox_inches="tight")
 plt.savefig("physician_likert_chart.svg", bbox_inches="tight")
 print("\nChart saved: physician_likert_chart.png / .svg")
 
-# ============================================================
-# TABLE 1: DOMAIN-WISE SUMMARY STATISTICS
-# ============================================================
+# Survey summary
 likert_items = [f"Q{i}" for i in range(1, 19)]
-likert_columns = list(df.columns[2:21])  # 3rd column through 21st column (1-based)
+likert_columns = list(df.columns[2:21])
 rename_map = {
     col: likert_items[i]
     for i, col in enumerate(likert_columns[: len(likert_items)])

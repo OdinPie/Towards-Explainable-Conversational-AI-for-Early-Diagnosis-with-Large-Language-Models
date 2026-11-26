@@ -14,21 +14,21 @@ from sklearn.preprocessing import LabelEncoder
 from sklearn.metrics.pairwise import cosine_similarity
 import pdfplumber
 
-# --- File Paths ---
+# Input files
 PDF_PATH = "knowledge_base.pdf"
 JSON_PATH = "patient_cases.json"
 
 assert os.path.exists(PDF_PATH), f"{PDF_PATH} not found."
 assert os.path.exists(JSON_PATH), f"{JSON_PATH} not found."
 
-# --- Extract training data from knowledge_base.pdf ---
+# Training data
 print(f"Reading training data from {PDF_PATH}")
 symptom_bank = {}
 try:
     with pdfplumber.open(PDF_PATH) as pdf:
         full_text = "\n".join(p.extract_text() or "" for p in pdf.pages)
 
-    # Regex pattern to capture Disease Name and Symptoms
+    # Disease parsing
     pattern = re.compile(
         r"Disease Name\s*:\s*(.+?)\n(?:.|\n){0,500}?Symptoms\s*:(.*?)(?=\n(?:Risk Factors|Diagnostic Criteria|Threshold Values|Disease Name)\s*:|$)",
         re.IGNORECASE | re.DOTALL
@@ -37,7 +37,7 @@ try:
     matches = list(pattern.finditer(full_text))
 
     if not matches:
-        # Fallback parsing if primary regex fails
+        # Fallback parsing
         print("Warning: Primary regex failed. Attempting line-by-line parsing.")
         current_disease = None
         current_symptoms = []
@@ -56,7 +56,6 @@ try:
                 symptom_text = re.sub(r'\s+', ' ', symptom_text).replace(',', '').strip()
                 if symptom_text:
                     current_symptoms.append(symptom_text.lower())
-        # Add the last disease
         if current_disease and current_symptoms:
             symptom_bank[current_disease] = " ".join(current_symptoms)
     else:
@@ -86,7 +85,6 @@ except Exception as e:
         "Cough": "dry cough wet cough sore throat"
     }
 
-# Create training dataframe
 train_df = pd.DataFrame([{'disease': k, 'symptoms': v} for k, v in symptom_bank.items()])
 
 if train_df.empty:
@@ -96,7 +94,7 @@ print(f"Extracted {len(train_df)} diseases and their symptoms for training.")
 print("\nTraining data sample:")
 print(train_df.head())
 
-# --- Process test data from JSON ---
+# Test data
 print(f"\nLoading test data from {JSON_PATH}")
 try:
     with open(JSON_PATH, 'r') as f:
@@ -127,13 +125,11 @@ print(f"Loaded {len(test_df)} test cases.")
 print("\nTest data sample:")
 print(test_df.head())
 
-# --- Data Preprocessing and Feature Extraction ---
+# Feature extraction
 print("\nPreprocessing data and extracting features...")
 
 
-# ============================
-# Evaluate Different Vectorizers
-# ============================
+# Vectorizer evaluation
 
 vectorizers = {
     "TF-IDF": TfidfVectorizer(stop_words="english", ngram_range=(1, 2)),
@@ -148,13 +144,10 @@ for vec_name, vectorizer in vectorizers.items():
     print(f"Using {vec_name}")
     print(f"{'='*60}")
 
-    # -----------------------
-    # Feature Extraction
-    # -----------------------
+    # Feature extraction
     X_train = vectorizer.fit_transform(train_df["symptoms"])
     X_test = vectorizer.transform(test_df["symptoms_text"])
 
-    # Encode labels
     all_disease_names = list(
         set(train_df["disease"].tolist() + test_df["disease"].tolist())
     )
@@ -165,9 +158,7 @@ for vec_name, vectorizer in vectorizers.items():
     y_train_encoded = le.transform(train_df["disease"])
     y_test_encoded = le.transform(test_df["disease"])
 
-    # -----------------------
-    # Models
-    # -----------------------
+    # Model evaluation
     models = {
         "Naive Bayes": MultinomialNB(),
         "Logistic Regression": LogisticRegression(max_iter=1000),
@@ -229,9 +220,7 @@ for vec_name, vectorizer in vectorizers.items():
 
     all_results.append(results_df)
 
-# ============================
-# Combined Results
-# ============================
+# Results
 
 final_results = pd.concat(all_results, ignore_index=True)
 
@@ -241,6 +230,6 @@ print("FINAL COMPARISON")
 print("="*80)
 print(final_results)
 
-# Optional: save results
+# Save results
 final_results.to_csv("vectorizer_comparison.csv", index=False)
 print("\nResults saved to vectorizer_comparison.csv")

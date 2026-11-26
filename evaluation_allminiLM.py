@@ -1,4 +1,4 @@
-# enhanced_evaluation_with_questions.py
+# Local embedding evaluation
 
 import os
 import pandas as pd
@@ -19,7 +19,7 @@ from collections import defaultdict
 
 warnings.filterwarnings('ignore')
 
-# ==================== PDF Processing Functions ====================
+# PDF processing
 def extract_pdf_content(pdf_path):
     """Extract text content from PDF"""
     with open(pdf_path, 'rb') as file:
@@ -111,7 +111,7 @@ def create_dataframe_from_pdf(pdf_path):
     df = pd.DataFrame(diseases_data)
     return df, disease_info
 
-# ==================== Symptom Tracker with Question Logic ====================
+# Symptom tracking
 class EnhancedSymptomTracker:
     def __init__(self):
         self.positive_symptoms = set()
@@ -137,7 +137,6 @@ class EnhancedSymptomTracker:
     
     def apply_negative_symptom_impact(self, denied_symptom):
         """Reduce confidence for diseases that have the denied symptom"""
-        # This will be populated during diagnosis
         pass
     
     def has_been_asked(self, symptom):
@@ -150,26 +149,21 @@ class EnhancedSymptomTracker:
     
     def calculate_disease_confidence(self, disease, base_score, matched_symptom_count, df_grouped):
         """Calculate confidence for a specific disease with softer scaling"""
-        # Base confidence from matched symptom relevance
         base_confidence = 1 - np.exp(-0.15 * base_score)
         
-        # Symptom count influence
         symptom_factor = min(np.log1p(matched_symptom_count) / 4.0, 0.5)
         
-        # Negative symptom penalty
         negative_impact = self.disease_negative_impact.get(disease, 0)
         negative_factor = min(0.15 * negative_impact, 0.6)
         
-        # Combine with dampening
         raw_conf = base_confidence + symptom_factor - negative_factor
         
-        # Apply overall soft cap
         confidence = min(raw_conf * 0.9, 0.95)
         confidence = max(confidence, 0.0)
         
         return confidence
 
-# ==================== Diagnostic System with Question Simulation ====================
+# Diagnostic system
 class ConversationalDiagnosticSystem:
     def __init__(self, pdf_path):
         """Initialize the diagnostic system"""
@@ -182,20 +176,18 @@ class ConversationalDiagnosticSystem:
         print("✅ Loaded sentence transformer model")
         
         self._process_symptoms()
-                # --- PRECOMPUTE STATIC DISEASE MATRICES (no behavior change) ---
-        self.disease_mats = {}          # disease -> np.array of shape (n_symptoms, dim)
-        self.disease_means = {}         # disease -> np.array of shape (1, dim)
-        self.disease_symptom_texts = {} # disease -> list[str], canonical symptom texts
+        self.disease_mats = {}
+        self.disease_means = {}
+        self.disease_symptom_texts = {}
 
         for _, row in self.df_grouped.iterrows():
             disease = row["disease"]
-            embs = np.vstack(row["symptom_embedding"])            # same vstack you did every turn
-            self.disease_mats[disease] = embs                     # reuse later as-is
-            self.disease_means[disease] = np.mean(embs, axis=0, keepdims=True)  # same mean as before
+            embs = np.vstack(row["symptom_embedding"])
+            self.disease_mats[disease] = embs
+            self.disease_means[disease] = np.mean(embs, axis=0, keepdims=True)
             self.disease_symptom_texts[disease] = row["symptom_clean"]
 
 
-        # Build a lookup dictionary for faster access
         self.symptom_embeddings = {}
 
         for _, row in self.df.iterrows():
@@ -272,26 +264,22 @@ class ConversationalDiagnosticSystem:
         disease_scores = {}
         matched_symptoms = {}
 
-        # --- Encode all patient positives ONCE (same embeddings, fewer calls) ---
         pos_symptoms = list(symptom_tracker.positive_symptoms)
         if pos_symptoms:
             pos_embs = np.asarray(
                 self.embedding_model.encode(pos_symptoms, convert_to_numpy=True)
-            )  # always a NumPy array
+            )
         else:
-            # Empty array with same embedding dimension
             first_dim = next(iter(self.disease_means.values())).shape[1]
             pos_embs = np.empty((0, first_dim))
 
-        # --- 1) Local (per-symptom) similarity scoring (vectorized) ---
         for disease, disease_symptom_embs in self.disease_mats.items():
             total_score = 0.0
 
             if pos_embs.size > 0:
-                # cosine for all patient symptoms vs all disease symptoms, at once
-                sim_matrix = cosine_similarity(pos_embs, disease_symptom_embs)            # (S, N_sym)
-                best_idx = np.argmax(sim_matrix, axis=1)                                  # (S,)
-                best_sim = sim_matrix[np.arange(sim_matrix.shape[0]), best_idx]           # (S,)
+                sim_matrix = cosine_similarity(pos_embs, disease_symptom_embs)
+                best_idx = np.argmax(sim_matrix, axis=1)
+                best_sim = sim_matrix[np.arange(sim_matrix.shape[0]), best_idx]
 
                 disease_symptom_texts = self.disease_symptom_texts[disease]
                 for s_idx, sim in enumerate(best_sim):
@@ -305,9 +293,8 @@ class ConversationalDiagnosticSystem:
 
             disease_scores[disease] = total_score
 
-        # --- 2) Global (patient combined text vs disease mean) — original definition preserved ---
         if pos_symptoms:
-            combined_text = " ".join(sorted(pos_symptoms))  # determinism only; same content
+            combined_text = " ".join(sorted(pos_symptoms))
             patient_emb = np.asarray(
                 self.embedding_model.encode(combined_text, convert_to_numpy=True)
             ).reshape(1, -1)
@@ -324,70 +311,29 @@ class ConversationalDiagnosticSystem:
                 disease=disease,
                 base_score=score,
                 matched_symptom_count=matched_count,
-                df_grouped=self.df_grouped,   # kept for signature compatibility
+                df_grouped=self.df_grouped,
             )
             disease_confidence[disease] = conf
 
-        # store everything back into the tracker
         symptom_tracker.disease_scores = disease_scores
         symptom_tracker.matched_symptoms = matched_symptoms
         symptom_tracker.disease_confidence = disease_confidence
 
-        # --- 4) Rank and return ---
         ranked_diseases = sorted(disease_scores.items(), key=lambda x: x[1], reverse=True)
         return ranked_diseases, matched_symptoms
 
 
 
-    # def enhanced_diagnose(self, symptom_tracker, threshold=0.55):
-    #     """Enhanced diagnosis with negative symptom tracking"""
-    #     positive_symptoms = symptom_tracker.get_all_positive_symptoms()
-    #     combined_text = " ".join(positive_symptoms).lower()
-    #     sentence_embedding = self.embedding_model.encode(combined_text, convert_to_numpy=True)
         
-    #     disease_scores = symptom_tracker.disease_scores
-    #     matched_symptoms = symptom_tracker.matched_symptoms
         
-    #     for _, row in self.df_grouped.iterrows():
-    #         disease = row["disease"]
-    #         symptoms = row["symptom_clean"]
-    #         embeddings = row["symptom_embedding"]
-    #         weights = row["weight"]
             
-    #         new_matched = []
-    #         score_increment = 0
-    #         negative_penalty = 0
             
-    #         for sym, emb, wt in zip(symptoms, embeddings, weights):
-    #             # Check if symptom is denied
-    #             if sym in symptom_tracker.negative_symptoms:
-    #                 negative_penalty += wt * 0.8
-    #                 continue
                 
-    #             # Calculate similarity
-    #             sim_score = cosine_similarity([emb], [sentence_embedding])[0][0]
-    #             exact_match = sym in positive_symptoms
                 
-    #             if sim_score >= threshold or exact_match:
-    #                 if disease not in matched_symptoms or sym not in matched_symptoms[disease]:
-    #                     new_matched.append(sym)
-    #                     match_weight = wt * 1.0 if exact_match else wt * 0.6
-    #                     score_increment += match_weight
             
-    #         if new_matched or disease in disease_scores:
-    #             disease_scores[disease] = disease_scores.get(disease, 0) + score_increment
-    #             matched_symptoms[disease] = list(set(matched_symptoms.get(disease, []) + new_matched))
                 
-    #             # Apply negative penalty
-    #             if negative_penalty > 0:
-    #                 symptom_tracker.disease_negative_impact[disease] = \
-    #                     symptom_tracker.disease_negative_impact.get(disease, 0) + negative_penalty
         
-    #     symptom_tracker.disease_scores = disease_scores
-    #     symptom_tracker.matched_symptoms = matched_symptoms
         
-    #     ranked = sorted(disease_scores.items(), key=lambda x: x[1], reverse=True)
-    #     return ranked, matched_symptoms
     
 
     
@@ -402,7 +348,6 @@ class ConversationalDiagnosticSystem:
         if not top_diseases:
             top_diseases = self.df_grouped['disease'].tolist()[:5]
         
-        # Collect candidate symptoms from top diseases
         candidate_symptoms = {}
         for disease in top_diseases:
             disease_row = self.df_grouped[self.df_grouped['disease'] == disease]
@@ -419,7 +364,6 @@ class ConversationalDiagnosticSystem:
         if not candidate_symptoms:
             return None
         
-        # Select symptom with highest cumulative weight
         best_symptom = max(candidate_symptoms.items(), key=lambda x: x[1])[0]
         return best_symptom
     
@@ -430,34 +374,27 @@ class ConversationalDiagnosticSystem:
         Enhanced decision making that properly uses ablation parameters.
         Returns True if the diagnostic loop should continue.
         """
-        # Stop if we've hit the maximum questions
         if question_count >= max_questions:
             return False
         
-        # Always ask at least min_questions first
         if question_count < min_questions:
             return True
 
         disease_scores = symptom_tracker.disease_scores
         matched_symptoms = symptom_tracker.matched_symptoms
 
-        # If no disease score yet, continue asking
         if not disease_scores:
             return True
 
-        # Check if we have enough confirmed symptoms
         max_symptoms = max(len(symptoms) for symptoms in matched_symptoms.values()) if matched_symptoms else 0
         if max_symptoms < min_symptoms:
             return True
 
-        # Calculate confidence dynamically
         confidence = self.calculate_overall_confidence(symptom_tracker)
 
-        # If overall confidence is below threshold, continue
         if confidence < confidence_threshold:
             return True
 
-        # ✅ If none of the above conditions require continuing, stop here
         return False
 
     
@@ -486,7 +423,7 @@ class ConversationalDiagnosticSystem:
         
         return confidence
 
-# ==================== Testing System with Question Simulation ====================
+# Conversation simulation
 class ConversationalDiagnosticTester:
     def __init__(self, diagnostic_system, patient_cases, 
                  min_questions, min_symptoms, 
@@ -507,20 +444,16 @@ class ConversationalDiagnosticTester:
         true_disease = case['disease']
         patient_symptoms_raw = case['symptoms']
         
-        # Normalize patient symptoms
         patient_symptoms = self.diagnostic_system.normalize_symptoms(patient_symptoms_raw)
         patient_symptoms_set = set(patient_symptoms)
         
-        # Initialize symptom tracker
         symptom_tracker = EnhancedSymptomTracker()
         
-        # Start only with a small subset of symptoms (simulate partial knowledge)
         initial_symptoms = patient_symptoms[:max(1, self.min_symptoms // 2)]
         for symptom in initial_symptoms:
             symptom_tracker.add_positive_symptom(symptom)
 
         
-        # Initial diagnosis
         ranked_diseases, matched_symptoms = self.diagnostic_system.enhanced_diagnose(
             symptom_tracker, 
             threshold=self.similarity_threshold
@@ -529,7 +462,6 @@ class ConversationalDiagnosticTester:
         question_count = 0
         questions_asked = []
         
-        # Conversational loop
         while self.diagnostic_system.should_continue_diagnosis(
             symptom_tracker, question_count,
             min_questions=self.min_questions,
@@ -537,19 +469,15 @@ class ConversationalDiagnosticTester:
             confidence_threshold=self.confidence_threshold,
             max_questions=self.max_questions
         ):
-            # Select next symptom to ask about
             next_symptom = self.diagnostic_system.select_next_question(symptom_tracker)
             
             if next_symptom is None:
                 break
             
-            # Simulate patient response
             if next_symptom in patient_symptoms_set:
-                # Patient has this symptom
                 symptom_tracker.add_positive_symptom(next_symptom)
                 response = "yes"
             else:
-                # Patient doesn't have this symptom
                 symptom_tracker.add_negative_symptom(next_symptom)
                 response = "no"
             
@@ -558,7 +486,6 @@ class ConversationalDiagnosticTester:
                 'response': response
             })
             
-            # Re-run diagnosis with updated information
             ranked_diseases, matched_symptoms = self.diagnostic_system.enhanced_diagnose(
                 symptom_tracker,
                 threshold=self.similarity_threshold
@@ -566,14 +493,12 @@ class ConversationalDiagnosticTester:
             
             question_count += 1
         
-        # Final results
         top_1 = ranked_diseases[0][0] if ranked_diseases else None
         top_3 = [disease for disease, _ in ranked_diseases[:3]]
         
         is_top_1_correct = top_1 == true_disease
         is_top_3_correct = true_disease in top_3
         
-        # 🔹 take confidence for the TRUE disease, not just the top-1 disease
         true_confidence = symptom_tracker.disease_confidence.get(true_disease, 0.0)
         
         result = {
@@ -619,7 +544,6 @@ class ConversationalDiagnosticTester:
             print("❌ No test results available. Run tests first.")
             return {}
         
-        # Basic accuracy metrics
         top_1_correct = sum(1 for r in self.results if r['is_top_1_correct'])
         top_3_correct = sum(1 for r in self.results if r['is_top_3_correct'])
         total_cases = len(self.results)
@@ -627,7 +551,6 @@ class ConversationalDiagnosticTester:
         top_1_accuracy = top_1_correct / total_cases
         top_3_accuracy = top_3_correct / total_cases
         
-        # Multi-class metrics
         y_true = [r['true_disease'] for r in self.results]
         y_pred = [r['top_1'] if r['top_1'] is not None else 'Unknown' for r in self.results]
         
@@ -635,7 +558,6 @@ class ConversationalDiagnosticTester:
         recall = recall_score(y_true, y_pred, average='macro', zero_division=0)
         f1 = f1_score(y_true, y_pred, average='macro', zero_division=0)
         
-        # Question statistics
         avg_questions = np.mean([r['question_count'] for r in self.results])
         
         metrics = {
@@ -648,7 +570,6 @@ class ConversationalDiagnosticTester:
             'recall_macro': recall,
             'f1_macro': f1,
             'avg_questions_asked': avg_questions,
-            # 'disease_metrics': self._calculate_per_disease_metrics()
         }
         
         return metrics
@@ -726,7 +647,7 @@ class ConversationalDiagnosticTester:
 
         
 
-# ==================== Ablation Study Runner ====================
+# Ablation study
 def run_ablation_study(pdf_path, json_path):
     print("\n" + "="*80)
     print("🔬 ABLATION STUDY: Decision Logic Thresholds (with SCER)")
@@ -736,7 +657,6 @@ def run_ablation_study(pdf_path, json_path):
         patient_cases = json.load(f)
     print(f"✅ Loaded {len(patient_cases)} patient cases")
 
-    # Ablation configurations
     ablation_configs = [
         {'name': 'Baseline',  'min_questions': 10, 'min_symptoms': 8, 'confidence': 0.00, 'max_questions': 20, 'similarity_threshold': 0.55},
         {'name': 'MinQ=5',    'min_questions': 5,  'min_symptoms': 8, 'confidence': 0.00, 'max_questions': 20, 'similarity_threshold': 0.55},
@@ -746,8 +666,6 @@ def run_ablation_study(pdf_path, json_path):
         {'name': 'MinS=2',    'min_questions': 10, 'min_symptoms': 2, 'confidence': 0.00, 'max_questions': 20, 'similarity_threshold': 0.55},
         {'name': 'MinS=4',    'min_questions': 10, 'min_symptoms': 4, 'confidence': 0.00, 'max_questions': 20, 'similarity_threshold': 0.55},
         {'name': 'MinS=6',    'min_questions': 10, 'min_symptoms': 6, 'confidence': 0.00, 'max_questions': 20, 'similarity_threshold': 0.55},
-        # {'name': 'Conf=60',   'min_questions': 10, 'min_symptoms': 6, 'confidence': 60.00, 'max_questions': 20, 'similarity_threshold': 0.55},
-        # {'name': 'Conf=80',   'min_questions': 10, 'min_symptoms': 6, 'confidence': 80.00, 'max_questions': 20, 'similarity_threshold': 0.55},
         {'name': 'Sim=0.35',  'min_questions': 10, 'min_symptoms': 8, 'confidence': 0.00, 'max_questions': 20, 'similarity_threshold': 0.35},
         {'name': 'Sim=0.45',  'min_questions': 10, 'min_symptoms': 8, 'confidence': 0.00, 'max_questions': 20, 'similarity_threshold': 0.45},
         {'name': 'Sim=0.75',  'min_questions': 10, 'min_symptoms': 8, 'confidence': 0.00, 'max_questions': 20, 'similarity_threshold': 0.75},
@@ -761,10 +679,8 @@ def run_ablation_study(pdf_path, json_path):
         print(f"Testing Configuration: {config['name']}")
         print(f"{'='*60}")
 
-        # ⏱️ Start timing
         start_time = time.time()
 
-        # Build & run system
         diagnostic_system = ConversationalDiagnosticSystem(pdf_path)
 
         tester = ConversationalDiagnosticTester(
@@ -780,7 +696,6 @@ def run_ablation_study(pdf_path, json_path):
         _ = tester.run_all_tests()
         metrics = tester.calculate_metrics()
 
-        # ⏱️ End timing
         end_time = time.time()
         avg_latency = (end_time - start_time) / len(patient_cases)
 
@@ -800,13 +715,11 @@ def run_ablation_study(pdf_path, json_path):
             'avg_latency_seconds': avg_latency
         })
 
-    # Display ablation results with SCER column
     print("\n" + "="*100)
     print("📊 ABLATION STUDY RESULTS SUMMARY (with SCER)")
     print("="*100)
 
     df = pd.DataFrame(ablation_results)
-    # Choose a clear column order for display
     cols = [
         'config_name', 'min_questions', 'min_symptoms', 'confidence_threshold',
         'max_questions', 'similarity_threshold',
@@ -819,7 +732,7 @@ def run_ablation_study(pdf_path, json_path):
     return ablation_results
 
 
-# ==================== Hybrid Scoring Ablation Study ====================
+# Hybrid scoring ablation
 def run_scoring_ablation(pdf_path, json_path):
     """
     Ablation on (global vs local) scoring weights inside enhanced_diagnose().
@@ -835,20 +748,18 @@ def run_scoring_ablation(pdf_path, json_path):
     configs = [
         {"name": "Local_Only", "G": 0.0, "L": 1.0},
         {"name": "Global_Only", "G": 1.0, "L": 0.0},
-        {"name": "Hybrid_70_30", "G": 0.7, "L": 0.3},   # your default
+        {"name": "Hybrid_70_30", "G": 0.7, "L": 0.3},
         {"name": "Hybrid_50_50", "G": 0.5, "L": 0.5},
     ]
 
     results_list = []
 
-    # Monkey patch target line inside the diagnostic class
     original_method = ConversationalDiagnosticSystem.enhanced_diagnose
 
     for cfg in configs:
         print(f"\n--- Testing {cfg['name']}  (G={cfg['G']}  L={cfg['L']}) ---")
 
         def patched_diagnose(self, symptom_tracker, threshold=0.55):
-            # Copy-paste your enhanced_diagnose, but modify only the final scoring line
             disease_scores = {}
             matched_symptoms = {}
 
@@ -861,7 +772,6 @@ def run_scoring_ablation(pdf_path, json_path):
                 first_dim = next(iter(self.disease_means.values())).shape[1]
                 pos_embs = np.empty((0, first_dim))
 
-            # Local scoring (same as your code)
             for disease, disease_symptom_embs in self.disease_mats.items():
                 total_score = 0.0
                 if pos_embs.size > 0:
@@ -880,7 +790,6 @@ def run_scoring_ablation(pdf_path, json_path):
 
                 disease_scores[disease] = total_score
 
-            # Global scoring (same as your code)
             if pos_symptoms:
                 combined_text = " ".join(sorted(pos_symptoms))
                 patient_emb = np.asarray(
@@ -891,7 +800,6 @@ def run_scoring_ablation(pdf_path, json_path):
                     global_sim = float(cosine_similarity(patient_emb, disease_mean_emb)[0][0])
                     local_score = disease_scores[disease]
 
-                    # >>> ONLY THIS LINE IS DIFFERENT <<<
                     disease_scores[disease] = cfg["G"] * global_sim + cfg["L"] * local_score
 
             symptom_tracker.disease_scores = disease_scores
@@ -900,10 +808,8 @@ def run_scoring_ablation(pdf_path, json_path):
             ranked = sorted(disease_scores.items(), key=lambda x: x[1], reverse=True)
             return ranked, matched_symptoms
 
-        # Patch method
         ConversationalDiagnosticSystem.enhanced_diagnose = patched_diagnose
 
-        # Build system & test
         diagnostic_system = ConversationalDiagnosticSystem(pdf_path)
         tester = ConversationalDiagnosticTester(
             diagnostic_system,
@@ -930,10 +836,8 @@ def run_scoring_ablation(pdf_path, json_path):
             "avg_questions": metrics["avg_questions_asked"],
         })
 
-    # Restore original function
     ConversationalDiagnosticSystem.enhanced_diagnose = original_method
 
-    # Print summary
     print("\n" + "="*100)
     print("📊 SCORING WEIGHT ABLATION SUMMARY")
     print("="*100)
@@ -960,7 +864,7 @@ def interpret_metric(metric_name, value):
             return "Moderate"
         else:
             return "Low"
-    else:  # precision / recall / f1
+    else:
         if value >= 0.80:
             return "Very Good"
         elif value >= 0.70:
@@ -987,20 +891,17 @@ def run_cross_validation(pdf_path, json_path, k=5):
     print(f"🔁 {k}-Fold Cross-Validation of Diagnostic System")
     print("=" * 80)
 
-    # Load all cases
     with open(json_path, "r") as f:
         patient_cases = json.load(f)
     n_cases = len(patient_cases)
     print(f"✅ Loaded {n_cases} patient cases for cross-validation")
 
-    # Build diagnostic system once (no training per fold, just evaluation)
     diagnostic_system = ConversationalDiagnosticSystem(pdf_path)
 
-    # Prepare KFold splitter
     kf = KFold(n_splits=k, shuffle=True, random_state=42)
 
     fold_results = []
-    cases_array = np.arange(n_cases)  # we only need indices
+    cases_array = np.arange(n_cases)
 
     for fold_idx, (_, test_idx) in enumerate(kf.split(cases_array), start=1):
         fold_cases = [patient_cases[i] for i in test_idx]
@@ -1031,7 +932,6 @@ def run_cross_validation(pdf_path, json_path, k=5):
             "f1_score": metrics["f1_macro"],
         })
 
-    # ---------- Fold-wise table (like your second picture) ----------
     df_folds = pd.DataFrame(fold_results)
 
     print("\n" + "-" * 80)
@@ -1050,7 +950,6 @@ def run_cross_validation(pdf_path, json_path, k=5):
 
     print(df_folds_display.to_string(index=False))
 
-    # ---------- Summary table (like your first picture) ----------
     print("\n" + "-" * 80)
     print("Performance Overview of the LLM-Based Diagnostic System")
     print("-" * 80)
@@ -1081,14 +980,13 @@ def run_cross_validation(pdf_path, json_path, k=5):
     df_summary = pd.DataFrame(summary_rows)
     print(df_summary.to_string(index=False))
 
-    # Optionally return the DataFrames if you want to save them elsewhere
     return df_folds, df_summary
 
 
 
 
 
-# ==================== Main Execution ====================
+# Main
 def main():
     """Main execution function"""
     PDF_PATH = "knowledge_base.pdf"
@@ -1097,7 +995,6 @@ def main():
     print("🏥 ENHANCED CONVERSATIONAL MEDICAL DIAGNOSTIC EVALUATION")
     print("="*80)
     
-    # Option 1: Run single configuration test
     print("\n" + "="*60)
     print("Option 1: Single Configuration Test")
     print("="*60)
@@ -1108,7 +1005,6 @@ def main():
         patient_cases = json.load(f)
     print(f"✅ Loaded {len(patient_cases)} patient cases")
     
-    # Run with baseline configuration
     tester = ConversationalDiagnosticTester(
         diagnostic_system, 
         patient_cases,
@@ -1123,7 +1019,6 @@ def main():
     metrics = tester.calculate_metrics()
     tester.print_detailed_results(metrics)
     
-    # Option 2: Run ablation study
     print("\n" + "="*60)
     print("Option 2: Ablation Study")
     print("="*60)
@@ -1136,11 +1031,8 @@ def main():
 
     
 
-    # Option 3: CV sweep
     print("\n" + "="*60)
-    # print("Option 3: Cross-Validation Sweep")
     print("="*60)
-    # run_cross_validation(PDF_PATH, JSON_PATH, k=5)
     df_table = tester.get_per_disease_performance_table()
     print(df_table)
 

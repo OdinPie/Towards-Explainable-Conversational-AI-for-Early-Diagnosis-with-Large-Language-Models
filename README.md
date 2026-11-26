@@ -1,6 +1,6 @@
 # Towards Explainable Conversational AI for Early Diagnosis with Large Language Models
 
-This folder contains the evaluation scripts for the LLM-based medical diagnostic chatbot system described in the accompanying manuscript. The scripts cover the full evaluation workflow: LLM-based diagnostic evaluation using two embedding models (All-MiniLM-L6-v2 and text-embedding-ada-002), traditional machine learning baseline evaluation, physician survey analysis, and performance visualization. Running these scripts in order reproduces all quantitative results and figures reported in the paper.
+This folder contains the LLM-based medical diagnostic chatbot system described in the accompanying manuscript, along with scripts for evaluating it. The evaluation workflow includes LLM-based diagnostic evaluation using two embedding models (All-MiniLM-L6-v2 and text-embedding-ada-002), traditional machine learning baselines, physician survey analysis, and performance visualization.
 
 ## 1. Setup
 
@@ -13,6 +13,30 @@ pip install -r requirements.txt
 ```
 
 ## 2. Script-by-script file requirements and outputs
+
+### conversational_medical_chatbot_with_rag_and_test_evaluation.py
+Purpose: Runs an interactive, terminal-based medical chatbot that uses retrieval-augmented generation (RAG) over a PDF knowledge base. It gathers symptoms through a multi-turn conversation, suggests possible conditions, and can ask about diagnostic tests before producing a consultation summary. This is an educational prototype, not a medical diagnostic tool.
+
+Required input files and configuration:
+- `knowledge_base.pdf` — used both to extract disease and symptom information and to build the local FAISS retrieval index. 
+- Azure OpenAI credentials in a `.env` file:
+
+  ```dotenv
+  AZURE_OPENAI_API_KEY=your-api-key
+  AZURE_OPENAI_ENDPOINT=https://your-resource.openai.azure.com/
+  ```
+
+- An Azure OpenAI deployment named `medicalChatbot`, as configured in the script.
+
+Run:
+
+```powershell
+python conversational_medical_chatbot_with_rag_and_test_evaluation.py
+```
+
+The script downloads/loads the `sentence-transformers/all-MiniLM-L6-v2` embedding model as needed and runs the conversation in the terminal. It does not write a consultation result file.
+
+Dependencies: The packages used by this script, including LangChain, `langchain-community`, `langchain-openai`, `langchain-text-splitters`, `faiss-cpu`, `sentence-transformers`, `torch`, `scikit-learn`, `PyPDF2`, and `python-dotenv`, are already listed in `requirements.txt`. Install them with the setup command above.
 
 ### evaluation_allminiLM.py
 Purpose: Runs the full LLM-based diagnostic evaluation using All-MiniLM-L6-v2 as the local sentence-transformer embedding model. Performs 5-fold cross-validation across all ablation configurations, varying parameters including minimum symptoms, maximum questions, similarity threshold, and scoring weights, to assess their individual effect on diagnostic accuracy and conversational behaviour.
